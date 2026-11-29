@@ -31,7 +31,7 @@
 | Routing catalogs | Destinations, gateways, broker/office routing triples, outbound message templates |
 | Short-sale locate pool | Per-symbol availability, office-level borrow caps, ETB/HTB classification, short-exempt management |
 | Audit & keystroke trail | Who acted on which order, when, from which surface, including strategy-proxy actions |
-| Admin workspace | RFW admin pages: overview, orders, symbols, markets, destinations, offices, borrow, session |
+| Admin workspace | SDUI admin pages: overview, orders, symbols, markets, destinations, offices, borrow, session |
 | Event publication | Outbox-first events for other desk systems (Router routes on acceptance; PnL/Risk track state) |
 | Two-way trader channel | WS order entry with the same authorization and audit trail as REST |
 | Strategy host surface | Proxy-back API for Sentin8:Func strategy modules acting on behalf of a trader |

@@ -3,20 +3,20 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Trade8:Desk
 // SPDX-License-Identifier: Apache-2.0
 
-//! Trade8:Desk admin UI - RFW page definitions + data endpoints.
+//! Trade8:Desk admin UI - SDUI page definitions + data endpoints.
 //!
 //! Pages are served at `GET /v1/admin/ui/{page}` and rendered by
 //! Sentin8:Dash at runtime (zero compile-time vertical knowledge -
-//! architecture-principles.md §4.15). The RFW renderer only supports
+//! architecture-principles.md §4.15). The SDUI renderer only supports
 //! POST for mutations, so update/delete carry POST alias routes.
 //! Icons are Material Icons code points (hex strings).
 
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
 use axum::Json;
-use sentin8::rfw::page::AdminPage;
-use sentin8::rfw::response::AdminUiResponse;
-use sentin8::rfw::widget::*;
+use sentin8::sdui::page::AdminPage;
+use sentin8::sdui::response::AdminUiResponse;
+use sentin8::sdui::widget::*;
 use uuid::Uuid;
 
 use crate::DeskState;
@@ -39,8 +39,8 @@ fn cols(key: &str, label: &str) -> WidgetDataTableColumn {
         format: None,
     }
 }
-fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
-    RemoteWidget::DataTable(WidgetDataTable {
+fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> SduiWidget {
+    SduiWidget::DataTable(WidgetDataTable {
         columns,
         data_endpoint: endpoint.into(),
         sortable: true,
@@ -51,11 +51,11 @@ fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
         row_actions: vec![],
     })
 }
-fn card(title: &str, body: &str) -> RemoteWidget {
-    RemoteWidget::Card(WidgetCard {
+fn card(title: &str, body: &str) -> SduiWidget {
+    SduiWidget::Card(WidgetCard {
         title: Some(title.into()),
         subtitle: None,
-        children: vec![RemoteWidget::Text(WidgetText {
+        children: vec![SduiWidget::Text(WidgetText {
             text: body.into(),
             text_type: WidgetTextType::Body,
             align: TextAlign::Left,
@@ -68,7 +68,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     get,
     path = "/v1/admin/ui/{page}",
     responses(
-        (status = 200, description = "OK", body = sentin8::rfw::AdminUiResponse),
+        (status = 200, description = "OK", body = sentin8::sdui::AdminUiResponse),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Forbidden"),
     ),
@@ -76,7 +76,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     tag = "trade8-admin",
 )]
 
-/// `GET /v1/admin/ui/{page}` - the RFW definitions.
+/// `GET /v1/admin/ui/{page}` - the SDUI definitions.
 pub async fn get_admin_ui(
     State(_st): State<std::sync::Arc<DeskState>>,
     headers: HeaderMap,
@@ -205,7 +205,7 @@ pub async fn get_admin_ui(
 }
 
 // ------------------------------------------------------------------------
-// Data endpoints (POST-alias mutations per the RFW POST-only rule).
+// Data endpoints (POST-alias mutations per the SDUI POST-only rule).
 // ------------------------------------------------------------------------
 
 type Qp = std::collections::HashMap<String, String>;
@@ -652,7 +652,7 @@ pub async fn admin_session(
     tag = "trade8-admin",
 )]
 
-/// `POST /v1/admin/session` - RFW POST-alias for the session action
+/// `POST /v1/admin/session` - SDUI POST-alias for the session action
 /// (the renderer can't issue raw POST bodies to /v1/session ops).
 pub async fn admin_session_action(
     State(st): State<std::sync::Arc<DeskState>>,

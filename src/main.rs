@@ -75,7 +75,7 @@ fn extend_router(app: Router<Arc<DeskState>>, _state: Arc<DeskState>) -> Router<
             "/v1/internal/func-host/orders/{id}/cancel",
             post(func_host_cancel),
         )
-        // Admin RFW pages: page definitions + POST-alias data endpoints.
+        // Admin SDUI pages: page definitions + POST-alias data endpoints.
         .route("/v1/admin/ui/{*page}", get(admin_ui::get_admin_ui))
         // ── Shield policy-admin API (platform policy design - shared
         // implementation; handlers generic over this state via HasPolicyAdmin).

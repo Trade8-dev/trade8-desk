@@ -52,7 +52,7 @@ service on the Sentin8 identity/tenant/event planes.
 ```mermaid
 graph TD
     subgraph trust[Trader/manager trust boundary - BFF]
-        APP[etrader app / Dash RFW]
+        APP[etrader app / Dash SDUI]
     end
     subgraph desk[Trade8:Desk process]
         API[HTTP handlers<br/>main.rs] --> POL[Shield policy gate<br/>sentin8::shell::policy]

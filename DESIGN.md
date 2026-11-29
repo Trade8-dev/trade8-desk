@@ -251,7 +251,7 @@ erDiagram
 Gates: `trade8:func:host` + the M2M workload's declared scopes; every mutation
 journals an actor of the form `strategy:{module}`.
 
-### Admin (RFW renderer - `GET /v1/admin/ui/{page}` + data endpoints)
+### Admin (SDUI renderer - `GET /v1/admin/ui/{page}` + data endpoints)
 
 | Page | Data endpoint(s) |
 |---|---|
@@ -262,7 +262,7 @@ journals an actor of the form `strategy:{module}`.
 | `destinations` | `GET /v1/admin/destinations` |
 | `offices` | `GET /v1/admin/offices` |
 | `borrow` | `GET /v1/admin/borrow` |
-| `session` | `GET /v1/admin/session`, mutations via RFW POST aliases mounted by the shared policy-admin block |
+| `session` | `GET /v1/admin/session`, mutations via SDUI POST aliases mounted by the shared policy-admin block |
 
 Plus the platform-wide Shield policy-admin API (`/v1/admin/policy-sets`,
 `/v1/admin/relations`, `/v1/admin/attributes`), mounted identically on all six

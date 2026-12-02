@@ -5,7 +5,6 @@
 > `BUSINESS.md`. Vertical context: the top-level `DESIGN.md`
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://trade8.dev/docs/services/desk)
 [![Website](https://img.shields.io/badge/website-trade8.dev-1a73e8.svg)](https://trade8.dev)
 > (system map) and `BUSINESS.md` (business view).
@@ -20,7 +19,7 @@ and the keystroke audit trail. It is the single writer for order state; every
 transition is emitted to Sentin8:Bus outbox-first (`desk.outbox` in the same
 DB transaction as the `desk.order_event` append).
 
-The service is a Rust binary on the sentin8 shell (`sentin8::shell::ServiceCore`):
+The service is a binary on the sentin8 shell (`sentin8::shell::ServiceCore`):
 axum HTTP router, in-memory state machine + catalog cache, RLS-scoped
 PostgreSQL store (schema `desk` in db `trade8`), an outbox relay owned by the
 shell, direct TLS callers to Trade8:Risk (authorize) and Trade8:Feed
